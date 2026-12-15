@@ -4,7 +4,6 @@ void main() {
   runApp(const MyProfile());
 }
 
-// FRONT PAGE 
 class MyProfile extends StatelessWidget {
   const MyProfile({super.key});
 
@@ -22,6 +21,7 @@ class MyProfile extends StatelessWidget {
   }
 }
 
+// First Page 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
 
@@ -46,6 +46,7 @@ class _ProfilePageState extends State<ProfilePage> {
     super.dispose();
   }
 
+  // StartScreen --> ProfileScreen --> FunFactsScreen
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,7 +68,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
 
 
-// SECOND PAGE
+// First Page UI Edit
 class StartScreen extends StatelessWidget {
   final VoidCallback onStart;
   const StartScreen({super.key, required this.onStart});
@@ -151,7 +152,7 @@ class StartScreen extends StatelessWidget {
   }
 }
 
-// THIRD PAGE
+// Second Page UI Edit
 class ProfileScreen extends StatelessWidget {
   final VoidCallback onBack;
   final VoidCallback onMoreFunFacts;
@@ -239,6 +240,8 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Cards: Interests, Hobbies, Skills, Personal Goals
             const SizedBox(height: 18),
             const _SectionCard(
               title: 'Interest and Hobbies',
@@ -290,6 +293,7 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
+// Card Widgets
 class _SectionCard extends StatelessWidget {
   final String title;
   final List<String> items;
@@ -337,7 +341,7 @@ class _SectionCard extends StatelessWidget {
   }
 }
 
-// FUN FACTS PAGE
+// Fun Facts Page 
 class FunFactsScreen extends StatefulWidget {
   final VoidCallback onBackToProfile;
   const FunFactsScreen({super.key, required this.onBackToProfile});
@@ -350,6 +354,7 @@ class _FunFactsScreenState extends State<FunFactsScreen> {
   final TextEditingController _messageController = TextEditingController();
   int _factIndex = 0;
 
+  // Fun Facts Info:
   final List<_FunFactItem> _facts = const [
     _FunFactItem(
       question: 'Favorite Color?',
@@ -397,6 +402,7 @@ class _FunFactsScreenState extends State<FunFactsScreen> {
     ),
   ];
 
+  // Button Functions 
   void _prevFact() {
     setState(() {
       _factIndex = (_factIndex - 1 + _facts.length) % _facts.length;
@@ -425,6 +431,7 @@ class _FunFactsScreenState extends State<FunFactsScreen> {
     super.dispose();
   }
 
+  // Fun Facts Page UI Edit
   @override
   Widget build(BuildContext context) {
     final currentFact = _facts[_factIndex];
@@ -533,6 +540,7 @@ class _FunFactsScreenState extends State<FunFactsScreen> {
             ),
             const SizedBox(height: 28),
 
+            // Message Box Edit:
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -583,6 +591,7 @@ class _FunFactsScreenState extends State<FunFactsScreen> {
   }
 }
 
+// Fun Facts Items
 class _FunFactItem {
   final String question;
   final String answer;
